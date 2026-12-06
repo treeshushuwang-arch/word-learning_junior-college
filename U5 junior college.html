@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#12335f">
+  <meta name="description" content="U5 大专英语词汇预习与分板块挑战：口语、听力、阅读">
+  <title>U5 Junior College Vocabulary Preview</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2312335f'/%3E%3Cpath d='M17 16h24a7 7 0 0 1 7 7v25H24a7 7 0 0 0-7 7V16Z' fill='%23fff'/%3E%3Cpath d='M24 27h16M24 36h12' stroke='%23ffb34f' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+:root{--navy:#12335f;--navy2:#1c4d85;--ink:#14243a;--muted:#68778a;--line:#dce5ef;--paper:#fff;--canvas:#eef4f8;--orange:#f28a3d;--gold:#ffbd59;--cyan:#e7f6f8;--green:#25866f;--red:#bc4b51;--shadow:0 18px 50px rgba(28,57,91,.11);font-family:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--canvas)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(180deg,#e7f1f7 0,#f7f9fb 26rem,#f7f9fb 100%)}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #f7a54a;outline-offset:3px}
+.site-header{height:74px;display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1180px)/2));background:rgba(255,255,255,.9);border-bottom:1px solid rgba(18,51,95,.1);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}
+.brand{display:flex;align-items:center;gap:12px}.brand-mark{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--navy);color:white;font-weight:900;letter-spacing:-1px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.brand strong{display:block;font-size:1.02rem}.brand div span{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.header-progress{display:flex;align-items:baseline;gap:5px;background:#edf4fb;color:var(--navy);border:1px solid #d8e5f1;border-radius:999px;padding:8px 13px}.header-progress span{font-weight:900;font-size:1.1rem}.header-progress small{font-size:.78rem}
+main{width:min(1180px,calc(100% - 32px));margin:0 auto 64px}
+.intro{margin:28px 0 18px;padding:28px 32px;border-radius:24px;background:var(--navy);color:white;box-shadow:var(--shadow);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:32px;align-items:center;overflow:hidden;position:relative}
+.intro:after{content:"";position:absolute;width:280px;height:280px;border:55px solid rgba(255,255,255,.055);border-radius:50%;right:-110px;top:-135px}
+.eyebrow{margin:0 0 8px;font-size:.78rem;font-weight:900;letter-spacing:.14em;color:#9ed7e1}
+.intro h1{margin:0;font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.18;letter-spacing:-.035em}
+.intro p:not(.eyebrow){margin:12px 0 0;color:#d7e5f2;line-height:1.7;font-size:1rem}
+.study-route{position:relative;z-index:1;display:flex;align-items:center;justify-content:flex-end;gap:10px}
+.study-route span{min-width:86px;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:12px 10px;font-size:.86rem}
+.study-route b{display:block;color:var(--gold);font-size:1.05rem;margin-bottom:4px}
+.study-route i{width:26px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);display:block}
+.mode-tabs{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:14px;padding:5px;gap:4px;margin:6px 0 16px;box-shadow:0 6px 18px rgba(28,57,91,.06)}
+.mode-tab{border:0;background:transparent;border-radius:10px;padding:10px 22px;font-weight:700;color:var(--muted)}
+.mode-tab.active{background:var(--navy);color:#fff;box-shadow:0 6px 14px rgba(18,51,95,.25)}
+.section-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}
+.section-tab{border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px 16px;text-align:left;transition:.18s;display:block}
+.section-tab strong{display:block;font-size:1.05rem}.section-tab span{display:block;color:var(--muted);font-size:.78rem;margin:2px 0}.section-tab em{font-style:normal;color:var(--orange);font-weight:800;font-size:.78rem}
+.section-tab.active{border-color:var(--navy);background:linear-gradient(135deg,#fff,#eef5fc);box-shadow:var(--shadow);transform:translateY(-2px)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:4px 0 16px}
+.panel-head h2{margin:0;font-size:1.35rem;letter-spacing:-.02em}.panel-head h2 small{color:var(--muted);font-size:.85rem;font-weight:600;margin-left:6px}
+.panel-head p{margin:5px 0 0;color:var(--muted);font-size:.88rem}
+.panel-tools{display:flex;gap:10px}
+.soft-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;color:var(--navy);transition:.15s}
+.soft-btn:hover{border-color:var(--navy2);background:#f2f7fc}
+.primary-btn{border:0;background:linear-gradient(135deg,var(--orange),#f6a55c);color:#fff;border-radius:999px;padding:11px 22px;font-weight:800;box-shadow:0 10px 22px rgba(242,138,61,.32);transition:.15s}
+.primary-btn:hover{transform:translateY(-1px)}.primary-btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.vocab-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.vocab-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:19px 20px;box-shadow:0 8px 22px rgba(28,57,91,.05);transition:.18s}
+.vocab-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.word-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.word-main h3{margin:0;font-size:1.28rem;letter-spacing:-.015em}
+.phonetic{color:var(--muted);font-size:.85rem;margin-top:3px}
+.icon-btn{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#f6fafd;color:var(--navy);transition:.15s}
+.icon-btn:hover{background:var(--navy);color:#fff}
+.icon-btn.playing{background:var(--orange);border-color:var(--orange);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.meaning{margin:10px 0 8px;font-weight:700;color:var(--navy2)}
+.pos{display:inline-block;background:var(--cyan);color:#146a74;border-radius:6px;padding:1px 8px;font-size:.74rem;font-weight:800;margin-right:8px;font-style:normal}
+.card-hint{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:.8rem}
+.master-btn{border:1px solid var(--line);background:#f8fbfd;border-radius:999px;padding:6px 13px;font-size:.78rem;font-weight:700;color:var(--muted)}
+.master-btn.done{background:#e6f4ef;border-color:#bfe3d6;color:var(--green)}
+.chevron{display:inline-block;transition:.2s}
+.vocab-card.open .chevron{transform:rotate(180deg)}
+.examples{display:none;margin-top:12px;border-top:1px dashed var(--line);padding-top:12px}
+.vocab-card.open .examples{display:block}
+.examples p{margin:0 0 6px;line-height:1.65;font-size:.92rem}
+.examples p b{color:var(--orange)}
+.examples p span{color:var(--muted)}
+.example-audio{margin-top:6px;padding:7px 14px;font-size:.8rem}
+.empty-panel{border:2px dashed var(--line);border-radius:22px;background:#fff;text-align:center;padding:70px 20px;color:var(--muted)}
+.empty-icon{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#eef4fa;color:var(--navy);margin-bottom:10px}
+.challenge-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.challenge-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 10px 26px rgba(28,57,91,.06);display:flex;flex-direction:column;gap:10px}
+.challenge-card h2{margin:0;font-size:1.25rem}.challenge-card p{margin:0;color:var(--muted);line-height:1.6;font-size:.92rem;flex:1}
+.challenge-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.82rem}.challenge-meta b{color:var(--orange)}
+.quiz-shell{max-width:760px;margin:0 auto}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.quiz-top button{border:0;background:transparent;color:var(--muted);font-weight:700}
+.quiz-top b{color:var(--navy)}
+.progress-track{height:8px;border-radius:99px;background:#e2eaf3;overflow:hidden;margin-bottom:18px}
+.progress-bar{height:100%;border-radius:99px;background:linear-gradient(90deg,var(--gold),var(--orange));transition:width .3s}
+.question-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;box-shadow:var(--shadow)}
+.q-kicker{display:flex;justify-content:space-between;align-items:center;color:var(--orange);font-weight:800;font-size:.8rem;letter-spacing:.06em}
+.question-card h2{margin:12px 0 4px;font-size:1.7rem;letter-spacing:-.02em}
+.q-phonetic{color:var(--muted);margin-bottom:18px}
+.q-meaning-cn{margin:8px 0 16px;font-size:1.2rem;font-weight:800;color:var(--navy2)}
+.option-list{display:grid;gap:10px}
+.option{border:1px solid var(--line);background:#fafcfe;border-radius:14px;padding:13px 16px;text-align:left;font-weight:600;color:var(--ink);transition:.15s}
+.option:hover:not(:disabled){border-color:var(--navy2);background:#f0f6fc}
+.option.correct{background:#e6f4ef;border-color:#8fcdb9;color:var(--green);font-weight:800}
+.option.wrong{background:#fbecec;border-color:#e3aeae;color:var(--red)}
+.spell-slots{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.slot{width:44px;height:52px;border-radius:12px;border:2px solid var(--line);background:#f7fafd;display:grid;place-items:center;font-size:1.4rem;font-weight:900;color:var(--navy);text-transform:lowercase}
+.slot.given{background:#eef3f9;color:var(--muted);border-style:dashed}
+.slot.filled{border-color:var(--green);background:#e6f4ef;color:var(--green)}
+.spell-tiles{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 4px}
+.tile{width:46px;height:46px;border-radius:12px;border:1px solid #cfdcec;background:linear-gradient(180deg,#fff,#eef4fa);font-size:1.25rem;font-weight:800;color:var(--navy2);box-shadow:0 3px 0 #cfdcec;transition:.12s;text-transform:lowercase}
+.tile:hover:not(:disabled){transform:translateY(-2px)}
+.tile.used{opacity:.25;pointer-events:none;box-shadow:none}
+.tile.shake{animation:shake .3s;border-color:var(--red);color:var(--red)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.spell-status{color:var(--muted);font-size:.84rem;min-height:1.2em;margin-top:6px}
+.feedback{margin-top:18px;background:#f3f8fc;border:1px solid #d9e7f3;border-radius:14px;padding:14px 16px;line-height:1.7;font-size:.92rem}
+.feedback strong{display:block;color:var(--navy);margin-bottom:4px}
+.feedback span{color:var(--muted)}
+.next-row{margin-top:16px;text-align:right}
+.question-card.result{text-align:center;padding:44px 30px}
+.result-score{font-size:3.4rem;font-weight:900;color:var(--orange);line-height:1}
+.result-score:after{content:"分";font-size:1.1rem;color:var(--muted);margin-left:4px}
+.review-list{margin:18px 0;padding:14px;border-radius:14px;background:#f7fafd;border:1px solid var(--line);display:grid;gap:6px;text-align:left;max-height:220px;overflow:auto}
+.review-list span{font-size:.88rem;color:var(--ink)}
+.review-list b{color:var(--red);font-weight:700}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--navy);color:#fff;border-radius:12px;padding:11px 20px;font-size:.88rem;opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 30px rgba(18,51,95,.3)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--muted);font-size:.8rem;padding:26px 0 34px}
+@media(max-width:800px){.site-header{padding:0 16px}.brand div span{display:none}main{width:calc(100% - 22px)}.intro{grid-template-columns:1fr;padding:25px 22px}.study-route{justify-content:flex-start}.section-tabs{grid-template-columns:repeat(2,1fr)}.vocab-grid,.challenge-grid{grid-template-columns:1fr}.panel-head{align-items:flex-start;flex-direction:column}.panel-tools{width:100%}.soft-btn{flex:1}}
+@media(max-width:460px){.site-header{height:66px}.header-progress small{display:none}.intro{margin-top:16px}.study-route{gap:4px}.study-route span{min-width:72px;font-size:.78rem}.study-route i{width:12px}.mode-tabs{width:100%}.mode-tab{flex:1;padding-inline:10px}.section-tab{min-height:70px;padding:13px}.vocab-card{padding:17px 16px}.question-card{padding:22px;border-radius:18px}.slot{width:38px;height:46px;font-size:1.2rem}.tile{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">U5</span>
+      <div><strong>U5 Junior College</strong><span>Cultural Heritage &amp; Traditional Crafts</span></div>
+    </div>
+    <div class="header-progress" aria-live="polite"><span id="masteredCount">0</span><small>已掌握</small></div>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="pageTitle">
+      <div>
+        <p class="eyebrow">UNIT 5 · 课前预习</p>
+        <h1 id="pageTitle">文化遗产关键词，听说读写全打通</h1>
+        <p>按 口语 → 听力 → 阅读 三个板块预习词义和读音，点击词卡查看双语例句；完成后进入对应板块挑战（词义选择 + 单词拼写）。</p>
+      </div>
+      <div class="study-route" aria-label="学习流程">
+        <span><b>01</b> 看词义</span><i></i><span><b>02</b> 听读音</span><i></i><span><b>03</b> 做挑战</span>
+      </div>
+    </section>
+
+    <div class="mode-tabs" role="tablist" aria-label="学习模式">
+      <button class="mode-tab active" id="tabPreview" role="tab" aria-selected="true" aria-controls="previewView">词汇预习</button>
+      <button class="mode-tab" id="tabChallenge" role="tab" aria-selected="false" aria-controls="challengeView">挑战测试</button>
+    </div>
+
+    <section id="previewView" role="tabpanel" aria-labelledby="tabPreview">
+      <nav class="section-tabs" id="previewTabs" aria-label="词汇板块"></nav>
+      <div id="previewPanel"></div>
+    </section>
+
+    <section id="challengeView" role="tabpanel" aria-labelledby="tabChallenge" hidden>
+      <div id="challengeHome"></div>
+      <div id="quizPanel" hidden></div>
+    </section>
+  </main>
+
+  <footer>U5 Junior College · 本地离线版 · 学习进度保存在本设备</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+// 词条格式: [单词/词组, 音标, 词性, 中文释义, 英文例句, 例句译文]
+const SECTIONS = [
+  {id:'speaking',name:'口语',en:'Speaking',desc:'23 个传统文化表达关键词',words:[
+    ['jade','/dʒeɪd/','n.','玉，翡翠','This jade ring has a soft green color.','这枚翡翠戒指有着柔和的绿色。'],
+    ['craftsman','/ˈkræftsmən/','n.','工匠，手艺人（今常用 craftsperson）','The craftsman made the bowl by hand.','这位工匠手工制作了这个碗。'],
+    ['time-honored','/ˌtaɪm ˈɑːnərd/','adj.','历史悠久的','Tea art is a time-honored tradition in China.','茶艺是中国一项历史悠久的传统。'],
+    ['hued','/hjuːd/','adj.','有…颜色的','The sky was hued pink at sunset.','日落时分天空呈粉红色。'],
+    ['embroidery','/ɪmˈbrɔɪdəri/','n.','刺绣品，绣花','Her dress is decorated with silk embroidery.','她的裙子饰有丝绸绣花。'],
+    ['vital','/ˈvaɪtl/','adj.','对…极重要的','Hands-on practice is vital to pottery learning.','动手练习对学习制陶至关重要。'],
+    ['heritage','/ˈherɪtɪdʒ/','n.','遗产','We should protect our cultural heritage.','我们应当保护文化遗产。'],
+    ['terrace','/ˈterəs/','n.','梯田','Rice grows well on the mountain terraces.','水稻在山上的梯田里长势良好。'],
+    ['harmonize','/ˈhɑːrmənaɪz/','v.','（和某事物）协调','The buildings harmonize with the natural landscape.','这些建筑与自然景色相协调。'],
+    ['landscape','/ˈlændskeɪp/','n.','风景，景色','The village landscape looks like a painting.','村庄的景色像一幅画。'],
+    ['pottery','/ˈpɑːtəri/','n.','陶器，制陶技艺','Pottery-making is an ancient Chinese craft.','制陶是一门古老的中国技艺。'],
+    ['fascinate','/ˈfæsɪneɪt/','v.','迷住，深深吸引','Chinese calligraphy fascinates many foreign visitors.','中国书法深深吸引着许多外国游客。'],
+    ['clay','/kleɪ/','n.','黏土，陶土','The potter shaped the wet clay into a vase.','陶工把湿黏土塑成花瓶。'],
+    ['kiln','/kɪln/','n.','窑','The pots are fired in a hot kiln.','陶罐在高温窑中烧制。'],
+    ['blend','/blend/','v.','使混合，融合','This dish blends sweet and sour tastes.','这道菜融合了酸甜口味。'],
+    ['glaze','/ɡleɪz/','n.','釉料','The glaze gives the bowl a shiny surface.','釉料让碗面光亮。'],
+    ['connotation','/ˌkɑːnəˈteɪʃn/','n.','含义','The word has a special cultural connotation.','这个词有特殊的文化含义。'],
+    ['live stream','/lɪv striːm/','n. phr.','直播','We watched the pottery show on a live stream.','我们看了制陶表演的直播。'],
+    ['no wonder','/nəʊ ˈwʌndər/','phr.','难怪，不足为怪','No wonder he is famous; his works are amazing.','难怪他出名，他的作品令人惊叹。'],
+    ['the Egyptian Pyramids','/ði ɪˈdʒɪpʃən ˈpɪrəmɪdz/','n.','埃及金字塔','The Egyptian Pyramids are world-famous landmarks.','埃及金字塔是世界闻名的地标。'],
+    ['the Five Elements','/ðə faɪv ˈelɪmənts/','n. phr.','五行','The Five Elements are metal, wood, water, fire and earth.','五行是金、木、水、火、土。'],
+    ['Tang tri-color glazed pottery','/tæŋ traɪ ˈkʌlər ɡleɪzd ˈpɑːtəri/','n.','唐三彩','Tang tri-color glazed pottery shows the art of the Tang Dynasty.','唐三彩展现了唐代的工艺艺术。'],
+    ['metal oxide','/ˈmetl ˈɑːksaɪd/','n. phr.','金属氧化物','Metal oxides create different colors in glaze.','金属氧化物在釉料中形成不同颜色。']
+  ]},
+  {id:'listening',name:'听力',en:'Listening',desc:'23 个文化遗产听力关键词',words:[
+    ['yoga','/ˈjəʊɡə/','n.','瑜伽','Yoga helps us relax and stay fit.','瑜伽帮助我们放松并保持健康。'],
+    ['landmark','/ˈlændmɑːrk/','n.','地标，里程碑','The tower is the landmark of this city.','这座塔是这座城市的地标。'],
+    ['preserve','/prɪˈzɜːrv/','v.','保护','We must preserve these old buildings.','我们必须保护这些老建筑。'],
+    ['episode','/ˈepɪsəʊd/','n.','（电视连续剧或广播剧的）一集','I watched the first episode of the show.','我看了这部剧的第一集。'],
+    ['parliament','/ˈpɑːrləmənt/','n.','议会，国会','The parliament meets in the capital city.','议会在首都开会。'],
+    ['complex','/ˈkɑːmpleks/','n.','建筑群','The museum complex includes three halls.','这座博物馆建筑群包含三个展厅。'],
+    ['photographer','/fəˈtɑːɡrəfər/','n.','摄影师，拍照者','The photographer took photos of the ancient palace.','摄影师为这座古老宫殿拍照。'],
+    ['arrangement','/əˈreɪndʒmənt/','n.','布置，排列','The flower arrangement looks beautiful.','这插花布置很漂亮。'],
+    ['criterion','/kraɪˈtɪriən/','n.','（pl. criteria）标准，准则','Beauty is one criterion for the artwork.','美感是评价这件艺术品的一项标准。'],
+    ['identity','/aɪˈdentəti/','n.','特征，身份','Traditional crafts keep our cultural identity alive.','传统工艺延续着我们的文化特征。'],
+    ['preservation','/ˌprezərˈveɪʃn/','n.','保护','The preservation of heritage needs everyone’s effort.','保护遗产需要每个人的努力。'],
+    ['craftsmanship','/ˈkræftsmənʃɪp/','n.','技艺，手艺','The vase shows fine craftsmanship.','这个花瓶展现了精湛的手艺。'],
+    ['cultural and creative product','/ˈkʌltʃərəl ənd kriˈeɪtɪv ˈprɑːdʌkt/','n. phr.','文创产品','This bag is a popular cultural and creative product.','这款包是热门文创产品。'],
+    ['shadow puppetry','/ˈʃædoʊ ˈpʌpɪtri/','n.','皮影戏','Shadow puppetry is a traditional Chinese art.','皮影戏是中国传统艺术。'],
+    ['matryoshka doll','/məˈtrjɒʃkə dɒl/','n.','套娃','The matryoshka doll comes from Russia.','套娃来自俄罗斯。'],
+    ['come to mind','/kʌm tuː maɪnd/','phr.','想到，浮现于脑海','Chinese paper-cutting comes to mind first.','我首先想到中国剪纸。'],
+    ['Big Ben','/bɪɡ ben/','n.','大本钟','Big Ben stands beside the River Thames.','大本钟矗立在泰晤士河畔。'],
+    ['UNESCO World Heritage Site','/juːˈneskoʊ wɜːrld ˈherɪtɪdʒ saɪt/','n.','世界遗产地','The temple was listed as a UNESCO World Heritage Site.','这座寺庙被列为世界遗产地。'],
+    ['You can say that again!','/juː kæn seɪ ðæt əˈɡen/','sentence','你说得太对了！','You can say that again! The show was wonderful.','你说得太对了！演出很精彩。'],
+    ['the central axis','/ðə ˈsentrəl ˈæksɪs/','n.','中轴线','The palace lies along the central axis.','宫殿沿中轴线分布。'],
+    ['Sydney Opera House','/ˈsɪdni ˈɑːpərə haʊs/','n.','悉尼歌剧院','The Sydney Opera House looks like white sails.','悉尼歌剧院形似白色船帆。'],
+    ['UNESCO Representative List of the Intangible Cultural Heritage of Humanity','/ˌɪnˈtændʒəbl ˈkʌltʃərəl ˈherɪtɪdʒ/','n.','人类非物质文化遗产代表作名录','The craft was added to the UNESCO Representative List.','这项技艺被列入人类非遗代表作名录。'],
+    ['Venetian glass-making','/vəˈniːʃən ɡlæs ˈmeɪkɪŋ/','n.','威尼斯玻璃制作','Venetian glass-making has a long history.','威尼斯玻璃制作历史悠久。']
+  ]},
+  {id:'reading',name:'阅读',en:'Reading',desc:'22 个文化遗产阅读关键词',words:[
+    ['showcase','/ˈʃəʊkeɪs/','v.','展示，展现','The exhibition showcases traditional Chinese art.','展览展示了中国传统艺术。'],
+    ['unified','/ˈjuːnɪfaɪd/','adj.','统一的，一致的','The museum offers a unified digital tour.','博物馆提供统一的数字导览。'],
+    ['digital','/ˈdɪdʒɪtl/','adj.','数字式的','Many museums have digital collections online.','许多博物馆有线上数字藏品。'],
+    ['virtual','/ˈvɜːrtʃuəl/','adj.','虚拟的，模拟的','We took a virtual tour of the palace online.','我们在线上做了一次虚拟宫殿游览。'],
+    ['animation','/ˌænɪˈmeɪʃn/','n.','动画片','The animation brings the old stories to life.','动画片让古老故事活了起来。'],
+    ['inscribe','/ɪnˈskraɪb/','v.','列入，刻写','The craft was inscribed on the heritage list.','这项技艺被列入遗产名录。'],
+    ['custom','/ˈkʌstəm/','n.','习俗，风俗','Each region has its own local customs.','每个地区都有自己的风俗。'],
+    ['savor','/ˈseɪvər/','v.','细品，体会','Savor the taste of this traditional dish.','细细品尝这道传统菜肴。'],
+    ['ancestor','/ˈænsestər/','n.','祖先，祖宗','Our ancestors passed down these skills.','我们的祖先把这些技艺传了下来。'],
+    ['insufficient','/ˌɪnsəˈfɪʃnt/','adj.','不足的，不充分的','His knowledge of the craft was insufficient.','他对这门技艺的了解还不够。'],
+    ['meanwhile','/ˈmiːnwaɪl/','adv.','同时','Meanwhile, young people learn new digital skills.','与此同时，年轻人学习新的数字技能。'],
+    ['artisan','/ˈɑːrtəzn/','n.','工匠，手艺人','The artisan repairs old pottery by hand.','这位手艺人手工修复古陶器。'],
+    ['distinct','/dɪˈstɪŋkt/','adj.','截然不同的','The two regions have distinct customs.','两个地区有着截然不同的风俗。'],
+    ['grand','/ɡrænd/','adj.','宏大的，重大的','The grand temple attracts visitors every year.','这座宏大的寺庙每年吸引游客。'],
+    ['bronze vessel','/brɑːns ˈvesl/','n.','青铜器','The bronze vessel was made thousands of years ago.','这件青铜器制作于数千年前。'],
+    ['the Terracotta Army','/ðə ˌterəˈkɑːtə ˈɑːrmi/','n.','兵马俑','The Terracotta Army guards the tomb of Qin Shi Huang.','兵马俑守卫着秦始皇陵。'],
+    ['bear witness to','/ber ˈwɪtnəs tuː/','v. phr.','见证','These relics bear witness to ancient history.','这些遗迹见证了古代历史。'],
+    ['enter into dialogue','/ˈentər ˈɪntuː ˈdaɪəlɔːɡ/','v. phr.','开展交流','Cultures enter into dialogue through art.','不同文化通过艺术开展交流。'],
+    ['engage in','/ɪnˈɡeɪdʒ ɪn/','v. phr.','（使）从事，参加','More young people engage in heritage protection.','更多年轻人参与到遗产保护中。'],
+    ['die out','/daɪ aʊt/','phr. v.','逐渐消失，灭绝','Some traditional skills are dying out.','一些传统技艺正在逐渐消失。'],
+    ['a great deal of','/ə ɡreɪt diːl əv/','phr.','大量的','The project needs a great deal of time.','这个项目需要大量时间。'],
+    ['make great efforts to do sth.','/meɪk ɡreɪt ˈefərts tuː duː/','v. phr.','付出巨大努力去做某事','We make great efforts to pass on the craft.','我们付出巨大努力传承这门技艺。']
+  ]}
+];
+
+// 内嵌录音字典（预留：如有本地录音可在此填入 base64；留空时自动使用浏览器语音合成朗读）
+const AUDIO={};
+
+const $=s=>document.querySelector(s); const $$=s=>[...document.querySelectorAll(s)];
+const state={section:'speaking',mastered:new Set(JSON.parse(localStorage.getItem('u5_mastered')||'[]')),quiz:null};
+const icon=(name)=>name==='sound'?'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg>':'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h10"/></svg>';
+function key(s,w){return `${s.id}:${w[0]}`}
+function save(){localStorage.setItem('u5_mastered',JSON.stringify([...state.mastered]));updateCount()}
+function updateCount(){masteredCount.textContent=state.mastered.size}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('show'),1800)}
+/* ---------- 朗读：优先播放内嵌录音（如有），实时 TTS 仅作兜底 ---------- */
+let ttsVoice=null;
+function pickVoice(){
+  if(!('speechSynthesis'in window))return;
+  const vs=speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));
+  const female=['Samantha','Google US English','Microsoft Ava','Microsoft Zira','Microsoft Aria','Allison','Ava','Susan','Victoria','Karen','Moira','Tessa','Serena','Female'];
+  for(const name of female){const v=vs.find(x=>x.name.includes(name));if(v){ttsVoice=v;return}}
+  ttsVoice=vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null;
+}
+if('speechSynthesis'in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+let audioEl=null;
+function speak(text,btn){
+  const src=AUDIO[text];
+  if(src){
+    if(audioEl){audioEl.pause();audioEl.currentTime=0}
+    audioEl=new Audio(src);
+    if(btn)btn.classList.add('playing');
+    audioEl.onended=audioEl.onerror=()=>btn&&btn.classList.remove('playing');
+    audioEl.play().catch(()=>{btn&&btn.classList.remove('playing');toast('请点击页面后再播放录音')});
+    return;
+  }
+  // 兜底：无内嵌录音的文本（如例句）用 TTS 女声
+  if(!('speechSynthesis'in window)){toast('当前浏览器暂不支持朗读');return}
+  const u=new SpeechSynthesisUtterance(text.replace(/\.\.\./g,' '));
+  if(ttsVoice)u.voice=ttsVoice;
+  u.lang='en-US';u.rate=.72;u.pitch=1.02;u.volume=1;
+  if(btn)btn.classList.add('playing');
+  u.onend=u.onerror=()=>btn&&btn.classList.remove('playing');
+  speechSynthesis.cancel();
+  setTimeout(()=>speechSynthesis.speak(u),60);
+}
+function shuffle(a){a=[...a];for(let i=a.length-1;i;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- 词汇预习 ---------- */
+function renderTabs(){previewTabs.innerHTML=SECTIONS.map(s=>`<button class="section-tab ${s.id===state.section?'active':''}" data-section="${s.id}"><strong>${s.name}</strong><span>${s.en}</span><em>${s.words.length} 词</em></button>`).join('');$$('[data-section]').forEach(b=>b.onclick=()=>{state.section=b.dataset.section;renderTabs();renderPreview()})}
+function renderPreview(){
+  const s=SECTIONS.find(x=>x.id===state.section);
+  const done=s.words.filter(w=>state.mastered.has(key(s,w))).length;
+  previewPanel.innerHTML=`<div class="panel-head"><div><h2>${s.name}词汇 <small>${s.en}</small></h2><p>${s.words.length} 个词汇与短语 · 已掌握 ${done} 个</p></div><div class="panel-tools"><button class="soft-btn" id="expandAll">展开例句</button><button class="soft-btn" id="startHere">开始挑战</button></div></div><div class="vocab-grid">${s.words.map((w,i)=>card(s,w,i)).join('')}</div>`;
+  previewPanel.querySelectorAll('.vocab-card').forEach(c=>{c.onclick=e=>{if(e.target.closest('button'))return;c.classList.toggle('open')};c.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.target.closest('button')){e.preventDefault();c.classList.toggle('open')}}});
+  previewPanel.querySelectorAll('.speak').forEach(b=>b.onclick=e=>{e.stopPropagation();speak(b.dataset.say,b)});
+  previewPanel.querySelectorAll('.master-btn').forEach(b=>b.onclick=e=>{e.stopPropagation();const k=b.dataset.key;state.mastered.has(k)?state.mastered.delete(k):state.mastered.add(k);save();renderPreview()});
+  $('#expandAll').onclick=()=>{const cards=$$('.vocab-card'),open=cards.every(c=>c.classList.contains('open'));cards.forEach(c=>c.classList.toggle('open',!open));$('#expandAll').textContent=open?'展开例句':'收起例句'};
+  $('#startHere').onclick=()=>openChallenge(s.id);
+}
+function card(s,w,i){const k=key(s,w),done=state.mastered.has(k);return `<article class="vocab-card" data-i="${i}" tabindex="0"><div class="word-row"><div class="word-main"><h3>${w[0]}</h3><div class="phonetic">${w[1]}</div></div><button class="icon-btn speak" data-say="${w[0]}" aria-label="播放 ${w[0]} 的读音">${icon('sound')}</button></div><p class="meaning"><i class="pos">${w[2]}</i>${w[3]}</p><div class="card-hint"><button class="master-btn ${done?'done':''}" data-key="${k}">${done?'✓ 已掌握':'标记掌握'}</button><span>点击查看例句 <b class="chevron">⌄</b></span></div><div class="examples"><p><b>Example</b> · ${w[4]}</p><p><span>${w[5]}</span></p><button class="soft-btn speak example-audio" data-say="${w[4]}">听例句</button></div></article>`}
+
+/* ---------- 模式切换 ---------- */
+function setMode(mode){const preview=mode==='preview';previewView.hidden=!preview;challengeView.hidden=preview;tabPreview.classList.toggle('active',preview);tabChallenge.classList.toggle('active',!preview);tabPreview.setAttribute('aria-selected',preview);tabChallenge.setAttribute('aria-selected',!preview);if(!preview&&!state.quiz)renderChallengeHome()}
+tabPreview.onclick=()=>setMode('preview');tabChallenge.onclick=()=>setMode('challenge');
+
+/* ---------- 挑战首页 ---------- */
+const QUIZ_META={bankListen:8,bankC2E:8,bankE2C:8,bankSpell:8,draw:{listen:3,c2e:3,e2c:2,spell:2}};
+const DRAW_TOTAL=Object.values(QUIZ_META.draw).reduce((a,b)=>a+b,0);
+const TYPE_LABEL={listen:'听录音选单词 · 选出你听到的单词',c2e:'中译英 · 选出与中文对应的英文',e2c:'英译中 · 选择最合适的中文含义',spell:'单词拼写 · 听读音看中文，拼出单词'};
+function spellableOf(s){return s.words.filter(w=>/^[A-Za-z]+$/.test(w[0])&&w[0].length>=4&&w[0].length<=12)}
+function bankSize(s){return QUIZ_META.bankListen+QUIZ_META.bankC2E+QUIZ_META.bankE2C+Math.min(QUIZ_META.bankSpell,spellableOf(s).length)}
+function renderChallengeHome(){
+  quizPanel.hidden=true;challengeHome.hidden=false;
+  challengeHome.innerHTML=`<div class="panel-head"><div><h2>选择挑战板块</h2><p>四种题型：听录音选单词、中译英、英译中、单词拼写。每次挑战随机抽 ${DRAW_TOTAL} 题（3+3+2+2）。</p></div></div><div class="challenge-grid">${SECTIONS.map(s=>{const bank=bankSize(s);return `<article class="challenge-card live"><h2>${s.name}挑战</h2><p>题库 ${bank} 题：听音选词 ${QUIZ_META.bankListen} · 中译英 ${QUIZ_META.bankC2E} · 英译中 ${QUIZ_META.bankE2C} · 拼写 ${Math.min(QUIZ_META.bankSpell,spellableOf(s).length)}。每次随机抽 ${DRAW_TOTAL} 题，四种题型全覆盖。</p><div class="challenge-meta"><span>${s.en}</span><b>抽 ${DRAW_TOTAL} 题</b></div><button class="primary-btn" data-start="${s.id}">开始挑战</button></article>`}).join('')}</div>`;
+  $$('[data-start]').forEach(b=>b.onclick=()=>openChallenge(b.dataset.start));
+}
+
+/* ---------- 出题：四种题型建题库，每次按比例随机抽 10 题 ---------- */
+function wordOptions(s,w){return shuffle([w[0],...shuffle(s.words.filter(x=>x!==w).map(x=>x[0])).slice(0,3)])}
+function meaningOptions(s,w){return shuffle([w[3],...shuffle(s.words.filter(x=>x!==w).map(x=>x[3])).slice(0,3)])}
+function buildSpell(w){
+  const word=w[0].toLowerCase(),n=word.length;
+  const reveal=new Array(n).fill(false);reveal[0]=true;
+  const idxs=[];for(let i=1;i<n;i++)idxs.push(i);
+  shuffle(idxs).slice(0,Math.max(1,Math.round(n*0.28)-1)).forEach(i=>reveal[i]=true);
+  const blanks=[];for(let i=0;i<n;i++)if(!reveal[i])blanks.push(i);
+  const pool='abcdefghijklmnopqrstuvwxyz',distractors=[];
+  while(distractors.length<3){distractors.push(pool[Math.floor(Math.random()*26)]);}
+  const tiles=shuffle([...blanks.map(i=>word[i]),...distractors]).map((l,i)=>({id:i,letter:l,used:false}));
+  return {type:'spell',w,word,reveal,blanks,tiles,filled:{},errors:0,done:false};
+}
+function buildBank(s){
+  const sample=(arr,n)=>shuffle(arr).slice(0,n);
+  return {
+    listen:sample(s.words,QUIZ_META.bankListen).map(w=>({type:'listen',w,answer:w[0],options:wordOptions(s,w)})),
+    c2e:sample(s.words,QUIZ_META.bankC2E).map(w=>({type:'c2e',w,answer:w[0],options:wordOptions(s,w)})),
+    e2c:sample(s.words,QUIZ_META.bankE2C).map(w=>({type:'e2c',w,answer:w[3],options:meaningOptions(s,w)})),
+    spell:sample(spellableOf(s),QUIZ_META.bankSpell).map(buildSpell)
+  };
+}
+function openChallenge(id){
+  const s=SECTIONS.find(x=>x.id===id);if(!s?.words.length)return;
+  setMode('challenge');
+  const bank=buildBank(s);
+  const questions=shuffle([...bank.listen.slice(0,QUIZ_META.draw.listen),...bank.c2e.slice(0,QUIZ_META.draw.c2e),...bank.e2c.slice(0,QUIZ_META.draw.e2c),...bank.spell.slice(0,QUIZ_META.draw.spell)]);
+  state.quiz={section:s,questions,index:0,score:0,wrong:[],answered:false};
+  challengeHome.hidden=true;quizPanel.hidden=false;renderQuestion();scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- 答题 ---------- */
+function renderQuestion(){
+  const qz=state.quiz,q=qz.questions[qz.index],pct=qz.index/qz.questions.length*100;
+  quizPanel.innerHTML=`<div class="quiz-shell"><div class="quiz-top"><button id="exitQuiz">← 退出挑战</button><b>${qz.section.name} · ${qz.index+1}/${qz.questions.length}</b></div><div class="progress-track"><div class="progress-bar" style="width:${pct}%"></div></div><div class="question-card"><div class="q-kicker"><span>${TYPE_LABEL[q.type]}</span><button class="icon-btn speak" data-say="${q.w[0]}" aria-label="播放题目读音">${icon('sound')}</button></div><div id="qBody"></div><div id="feedbackSlot"></div></div></div>`;
+  $('#exitQuiz').onclick=()=>{state.quiz=null;renderChallengeHome()};
+  quizPanel.querySelectorAll('.speak').forEach(b=>b.onclick=e=>{e.stopPropagation();speak(b.dataset.say,b)});
+  if(q.type==='e2c')renderE2C(q);
+  else if(q.type==='c2e')renderC2E(q);
+  else if(q.type==='listen'){renderListen(q);speak(q.w[0]);}
+  else renderSpell(q);
+}
+function renderE2C(q){
+  $('#qBody').innerHTML=`<h2>${q.w[0]}</h2><div class="q-phonetic">${q.w[1]} · ${q.w[2]}</div><div class="option-list">${q.options.map((o,i)=>`<button class="option" data-option="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>`;
+  quizPanel.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>answerOption(Number(b.dataset.option)));
+}
+function renderC2E(q){
+  $('#qBody').innerHTML=`<div class="q-meaning-cn">${q.w[3]} <span style="color:var(--muted);font-weight:600;font-size:.85rem">${q.w[2]}</span></div><div class="option-list">${q.options.map((o,i)=>`<button class="option" data-option="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>`;
+  quizPanel.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>answerOption(Number(b.dataset.option)));
+}
+function renderListen(q){
+  $('#qBody').innerHTML=`<div style="text-align:center;margin:6px 0 16px"><button class="primary-btn" id="replayAudio" style="font-size:1rem">🔊 再听一遍</button><div class="q-phonetic" style="margin-top:10px">仔细听录音，选出听到的单词</div></div><div class="option-list">${q.options.map((o,i)=>`<button class="option" data-option="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}</div>`;
+  $('#replayAudio').onclick=()=>speak(q.w[0]);
+  quizPanel.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>answerOption(Number(b.dataset.option)));
+}
+function answerOption(i){
+  const qz=state.quiz;if(qz.answered)return;qz.answered=true;
+  const q=qz.questions[qz.index],picked=q.options[i],ok=picked===q.answer;
+  if(ok)qz.score++;else qz.wrong.push(q.w);
+  quizPanel.querySelectorAll('[data-option]').forEach((b,idx)=>{b.disabled=true;if(q.options[idx]===q.answer)b.classList.add('correct');else if(idx===i)b.classList.add('wrong')});
+  const answerText=q.type==='e2c'?q.answer:`${q.w[0]} ${q.w[1]} · ${q.w[3]}`;
+  feedbackSlot.innerHTML=`<div class="feedback"><strong>${ok?'回答正确 ✓':'正确答案：'+answerText}</strong>${q.w[4]}<br><span>${q.w[5]}</span></div><div class="next-row"><button class="primary-btn" id="nextQ">${qz.index===qz.questions.length-1?'查看结果':'下一题'}</button></div>`;
+  if(q.type==='listen')speak(q.w[0]);
+  $('#nextQ').onclick=nextQuestion;
+}
+function renderSpell(q){
+  const slots=q.word.split('').map((ch,i)=>{
+    if(q.reveal[i])return `<span class="slot given">${ch}</span>`;
+    const f=q.filled[i];
+    return `<span class="slot ${f?'filled':''}">${f||''}</span>`;
+  }).join('');
+  const tiles=q.tiles.map(t=>`<button class="tile ${t.used?'used':''}" data-tile="${t.id}" ${t.used?'disabled':''}>${t.letter}</button>`).join('');
+  $('#qBody').innerHTML=`<div class="q-meaning-cn">${q.w[3]} <span style="color:var(--muted);font-weight:600;font-size:.85rem">${q.w[2]}</span></div><div class="spell-slots">${slots}</div><div class="spell-status">${q.done?'':`点击字母填入空格（已给出 ${q.word.length-q.blanks.length} 个字母）`}</div><div class="spell-tiles">${tiles}</div>`;
+  if(!q.done)quizPanel.querySelectorAll('[data-tile]').forEach(b=>b.onclick=()=>pickTile(q,Number(b.dataset.tile)));
+}
+function pickTile(q,tileId){
+  const t=q.tiles.find(x=>x.id===tileId);if(!t||t.used||q.done)return;
+  const nextBlank=q.blanks.find(i=>!(i in q.filled));if(nextBlank===undefined)return;
+  if(t.letter===q.word[nextBlank]){
+    t.used=true;q.filled[nextBlank]=t.letter;
+    if(q.blanks.every(i=>i in q.filled))finishSpell(q);else renderSpell(q);
+  }else{
+    q.errors++;
+    const btn=document.querySelector(`[data-tile="${tileId}"]`);
+    btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),350);
+    quizPanel.querySelector('.spell-status').textContent=`这个字母不对，再试试（已尝试错误 ${q.errors} 次）`;
+  }
+}
+function finishSpell(q){
+  q.done=true;state.quiz.answered=true;
+  const qz=state.quiz,clean=q.errors===0;
+  if(clean)qz.score++;else qz.wrong.push(q.w);
+  renderSpell(q);
+  feedbackSlot.innerHTML=`<div class="feedback"><strong>${clean?'拼写正确 ✓ 一气呵成！':`正确拼写：${q.w[0]}（尝试错误 ${q.errors} 次，本题不计分）`}</strong>${q.w[0]} ${q.w[1]} · ${q.w[3]}<br>${q.w[4]}<br><span>${q.w[5]}</span></div><div class="next-row"><button class="primary-btn" id="nextQ">${qz.index===qz.questions.length-1?'查看结果':'下一题'}</button></div>`;
+  $('#nextQ').onclick=nextQuestion;
+  speak(q.w[0]);
+}
+function nextQuestion(){const qz=state.quiz;qz.index++;qz.answered=false;qz.index<qz.questions.length?renderQuestion():renderResult()}
+function renderResult(){
+  const qz=state.quiz,total=qz.questions.length,pct=Math.round(qz.score/total*100);
+  quizPanel.innerHTML=`<div class="quiz-shell"><div class="question-card result"><div class="result-score">${pct}</div><h2>${qz.section.name}挑战完成</h2><p>答对 ${qz.score} / ${total} 题（拼写题一次性拼对才计分）。${pct>=80?'词汇基础很扎实，可以进入课堂任务。':'建议回到词卡复习错题后再挑战一次。'}</p>${qz.wrong.length?`<div class="review-list">${qz.wrong.map(w=>`<span><b>${w[0]}</b> · ${w[3]}</span>`).join('')}</div>`:'<div class="review-list"><span>全部答对，太棒了！</span></div>'}<button class="primary-btn" id="again">再挑战一次</button> <button class="soft-btn" id="review">复习本板块</button></div></div>`;
+  $('#again').onclick=()=>openChallenge(qz.section.id);
+  $('#review').onclick=()=>{state.section=qz.section.id;state.quiz=null;renderTabs();renderPreview();setMode('preview')};
+}
+
+/* ---------- WebMCP（可选，供浏览器内 Agent 调用） ---------- */
+function registerWebMCP(){const mc=document.modelContext;if(!mc?.registerTool)return;const safeSection=id=>{const s=SECTIONS.find(x=>x.id===id);if(!s)throw new Error('Unknown section');return s};try{
+mc.registerTool({name:'list_vocabulary_sections',title:'查看词汇板块',description:'查看 U5 的三个词汇板块和当前词汇数量。',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true},execute:()=>SECTIONS.map(s=>({id:s.id,name:s.name,count:s.words.length}))});
+mc.registerTool({name:'open_vocabulary_section',title:'打开词汇板块',description:'打开指定板块的词汇预习页面。',inputSchema:{type:'object',properties:{section:{type:'string',enum:SECTIONS.map(s=>s.id)}},required:['section'],additionalProperties:false},execute:({section})=>{safeSection(section);state.section=section;renderTabs();renderPreview();setMode('preview');return{opened:section}}});
+mc.registerTool({name:'start_section_challenge',title:'开始板块挑战',description:'开始指定板块的词汇挑战（随机抽 10 题，含听音选词、中译英、英译中、单词拼写四种题型）。',inputSchema:{type:'object',properties:{section:{type:'string',enum:SECTIONS.map(s=>s.id)}},required:['section'],additionalProperties:false},execute:({section})=>{openChallenge(section);return{started:section,questions:DRAW_TOTAL}}});
+}catch(e){}}
+
+updateCount();renderTabs();renderPreview();registerWebMCP();
+  </script>
+</body>
+</html>
